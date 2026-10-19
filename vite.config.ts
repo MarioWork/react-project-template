@@ -1,0 +1,97 @@
+import react from '@vitejs/plugin-react';
+import fs, { globSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import path from 'path';
+import { loadEnv } from 'vite';
+import { configDefaults, defineConfig } from 'vitest/config';
+
+const alias = {
+  '@api': path.resolve(__dirname, 'src/common/api'),
+  '@services': path.resolve(__dirname, 'src/common/api/services'),
+  '@application': path.resolve(__dirname, 'src/application'),
+  '@app-types': path.resolve(__dirname, 'src/types'),
+  '@utils': path.resolve(__dirname, 'src/common/utils'),
+  '@pages': path.resolve(__dirname, 'src/pages'),
+  '@components': path.resolve(__dirname, 'src/common/components'),
+  '@hooks': path.resolve(__dirname, 'src/common/hookUtils'),
+  '@mocks': path.resolve(__dirname, 'src/mocks'),
+  '@test-utils': path.resolve(__dirname, 'src/testUtils.tsx'),
+};
+
+// One worker per core thrashes on a heavy render tree. The cap also covers CI, which reports the host's cores.
+const maxWorkers = process.env.VITEST_MAX_FORKS
+  ? Number(process.env.VITEST_MAX_FORKS)
+  : Math.max(1, Math.min(4, Math.floor(availableParallelism() / 2)));
+
+// Playwright specs end in .e2e.test.ts, which vitest's default include would pick up.
+const baseExclude = [...configDefaults.exclude, 'e2e/**', 'tests-examples/*'];
+
+// Files that `vi.mock` a module get their own project, so a module mock never leaks into another file.
+const mockingTests = globSync('src/**/*.test.{ts,tsx}')
+  .map((file) => file.replace(/\\/g, '/'))
+  .filter((file) => fs.readFileSync(file, 'utf8').includes('vi.mock('));
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd());
+  const projectPath = env.VITE_PROJECT_PATH || '/';
+
+  return {
+    base: projectPath,
+    plugins: [react()],
+    test: {
+      globals: true,
+      exclude: baseExclude,
+      setupFiles: ['./src/setupTests.ts'],
+      // `.test.ts` runs on `node`. One that needs a DOM carries a `// @vitest-environment jsdom` docblock.
+      projects: [
+        {
+          extends: true,
+          test: {
+            name: 'node',
+            environment: 'node',
+            include: ['src/**/*.test.ts'],
+            exclude: [...baseExclude, ...mockingTests],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: 'dom',
+            environment: 'jsdom',
+            include: ['src/**/*.test.tsx'],
+            exclude: [...baseExclude, ...mockingTests],
+          },
+        },
+        {
+          extends: true,
+          test: { name: 'mocked', environment: 'jsdom', include: mockingTests },
+        },
+      ],
+      restoreMocks: true,
+      testTimeout: 60000,
+      minWorkers: 1,
+      maxWorkers,
+      css: false,
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'html', 'lcov'],
+        reportsDirectory: './coverage',
+        include: ['src/**/*.{ts,tsx}'],
+        // Files with nothing to cover: declarations, barrels, mocks, the test harness and the entry point.
+        exclude: [
+          'src/**/*.test.{ts,tsx}',
+          'src/**/*.type.ts',
+          'src/**/*.d.ts',
+          'src/**/index.ts',
+          'src/mocks/**',
+          'src/setupTests.ts',
+          'src/testUtils.tsx',
+          'src/main.tsx',
+        ],
+      },
+    },
+    resolve: {
+      alias,
+    },
+  };
+});
