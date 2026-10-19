@@ -7,6 +7,8 @@ const routes: RouteObject[] = [
   {
     path: BASE_ROUTES_PATHS.ROOT,
     errorElement: <RouteError />,
+    // Shown while the first page's lazy module and loader resolve on the initial load.
+    hydrateFallbackElement: <p className="p-6">Loading…</p>,
     children: [
       {
         index: true,
