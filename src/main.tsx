@@ -1,14 +1,13 @@
+import axios from 'axios';
 import ReactDOM from 'react-dom/client';
-import { createHashRouter, RouterProvider } from 'react-router';
-import Providers from './application/providers/Providers';
+import { createBrowserRouter, RouterProvider } from 'react-router';
 import routes from './application/routes';
-import { setupAxios } from './common/api/request.ts';
 import './index.css';
 
 const env = import.meta.env;
+const projectPath = env.VITE_PROJECT_PATH || '/';
 
 async function startMockWorker() {
-  const projectPath = env.VITE_PROJECT_PATH || '/';
   const { getWorker } = await import('./mocks/browser.ts');
 
   await getWorker(env.VITE_BASE_API_URL).start({
@@ -17,7 +16,7 @@ async function startMockWorker() {
 }
 
 async function setUpApp() {
-  setupAxios(env.VITE_BASE_API_URL);
+  axios.defaults.baseURL = env.VITE_BASE_API_URL;
 
   const useMocks = env.VITE_USE_MOCKS === 'true';
   // Under Playwright the test brings its own mock worker, and two mock layers would race on one request.
@@ -29,14 +28,8 @@ async function setUpApp() {
 }
 
 // Kept here: outside this file, HMR rebuilds it on every update and the app refetches everything.
-const getRouter = () => createHashRouter(routes);
+const getRouter = () => createBrowserRouter(routes, { basename: projectPath });
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
-setUpApp().then(() =>
-  root.render(
-    <Providers>
-      <RouterProvider router={getRouter()} />
-    </Providers>,
-  ),
-);
+setUpApp().then(() => root.render(<RouterProvider router={getRouter()} />));

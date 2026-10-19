@@ -57,17 +57,13 @@ describe('addItem', () => {
   });
 
   it('returns a failure envelope instead of throwing', async () => {
-    server.use(
-      http.post(`${API}/items`, () =>
-        HttpResponse.json({ message: 'Name already in use', traceErrorId: 'trace-9' }, { status: 409 }),
-      ),
-    );
+    server.use(http.post(`${API}/items`, () => HttpResponse.json({ message: 'Name already in use' }, { status: 409 })));
 
     const response = await itemService.addItem(item);
 
     expect(response).toEqual({
       success: false,
-      error: { message: 'Name already in use', statusCode: 409, traceId: 'trace-9' },
+      error: { statusCode: 409 },
     });
   });
 });

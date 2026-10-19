@@ -13,7 +13,7 @@ export default async function globalSetup() {
 
   for (const route of routesToWarm) {
     try {
-      await page.goto(`${BASE_URL}/#${route}`, { waitUntil: 'load', timeout: WARM_UP_TIMEOUT_MS });
+      await page.goto(`${BASE_URL}${route}`, { waitUntil: 'load', timeout: WARM_UP_TIMEOUT_MS });
     } catch {
       // A miss only means the run pays the compile cost itself, so never fail the suite here.
     }

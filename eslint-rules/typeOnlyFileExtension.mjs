@@ -35,8 +35,7 @@ export default {
 
         context.report({
           node,
-          message:
-            'This file only exports types/interfaces/enums — rename it to end in `.type.ts` (see react-ts-conventions-guidelines.md > TypeScript type organization).',
+          message: 'This file only exports types/interfaces/enums — rename it to end in `.type.ts`.',
         });
       },
     };

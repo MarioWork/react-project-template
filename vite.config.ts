@@ -2,20 +2,21 @@ import react from '@vitejs/plugin-react';
 import fs, { globSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'path';
+import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 
 const alias = {
-  '@api': path.resolve(__dirname, 'src/common/api'),
-  '@services': path.resolve(__dirname, 'src/common/api/services'),
-  '@application': path.resolve(__dirname, 'src/application'),
-  '@app-types': path.resolve(__dirname, 'src/types'),
-  '@utils': path.resolve(__dirname, 'src/common/utils'),
-  '@pages': path.resolve(__dirname, 'src/pages'),
-  '@components': path.resolve(__dirname, 'src/common/components'),
-  '@hooks': path.resolve(__dirname, 'src/common/hookUtils'),
-  '@mocks': path.resolve(__dirname, 'src/mocks'),
-  '@test-utils': path.resolve(__dirname, 'src/testUtils.tsx'),
+  '@api': path.resolve(import.meta.dirname, 'src/common/api'),
+  '@services': path.resolve(import.meta.dirname, 'src/common/api/services'),
+  '@application': path.resolve(import.meta.dirname, 'src/application'),
+  '@app-types': path.resolve(import.meta.dirname, 'src/types'),
+  '@utils': path.resolve(import.meta.dirname, 'src/common/utils'),
+  '@pages': path.resolve(import.meta.dirname, 'src/pages'),
+  '@components': path.resolve(import.meta.dirname, 'src/common/components'),
+  '@hooks': path.resolve(import.meta.dirname, 'src/common/hookUtils'),
+  '@mocks': path.resolve(import.meta.dirname, 'src/mocks'),
+  '@test-utils': path.resolve(import.meta.dirname, 'src/testUtils.tsx'),
 };
 
 // One worker per core thrashes on a heavy render tree. The cap also covers CI, which reports the host's cores.
@@ -37,7 +38,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: projectPath,
-    plugins: [react()],
+    plugins: [react(), tailwindcss()],
     test: {
       globals: true,
       exclude: baseExclude,

@@ -4,5 +4,5 @@ export const ITEM_NAME_MAX_LENGTH = 100;
 
 export const itemNameSchema = string()
   .trim()
-  .required('app.formMandatoryField')
-  .max(ITEM_NAME_MAX_LENGTH, 'app.maxLengthValidation100');
+  .required('Name is required')
+  .max(ITEM_NAME_MAX_LENGTH, `Name must be at most ${ITEM_NAME_MAX_LENGTH} characters`);

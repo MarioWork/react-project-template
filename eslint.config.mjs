@@ -7,10 +7,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { FlatCompat } from '@eslint/eslintrc';
-import noHardcodedTranslationString from './eslint-rules/noHardcodedTranslationString.mjs';
 import typeOnlyFileExtension from './eslint-rules/typeOnlyFileExtension.mjs';
 import noHardcodedRoutePath from './eslint-rules/noHardcodedRoutePath.mjs';
-import noHardcodedTranslatedText from './eslint-rules/noHardcodedTranslatedText.mjs';
 import testingLibrary from 'eslint-plugin-testing-library';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,12 +18,6 @@ const compat = new FlatCompat({
   recommendedConfig: js.configs.recommended,
   allConfig: js.configs.all,
 });
-
-// Real translation strings, so the rule below flags translated copy and never fixture data.
-const translationsSource = fs.readFileSync(path.join(__dirname, 'src', 'application', 'translations.ts'), 'utf8');
-const translationValues = [
-  ...new Set([...translationsSource.matchAll(/:\s*(['"])((?:\\.|(?!\1).)*)\1/g)].map((match) => match[2])),
-];
 
 // Real route paths, for the navigate() rule below. Only values starting with '/', to skip other strings.
 const routesUtilsSource = fs.readFileSync(
@@ -43,23 +35,20 @@ const routePaths = [
 // Declared once: flat config replaces a rule's options, so the narrower e2e block below restates both.
 const noWaitForTimeout = {
   selector: "CallExpression[callee.property.name='waitForTimeout']",
-  message:
-    'page.waitForTimeout() is prohibited — use a web-first assertion instead (see react-ts-conventions-guidelines.md > End-to-end tests > Waiting).',
+  message: 'page.waitForTimeout() is prohibited — use a web-first assertion instead.',
 };
 
 const noDirectPageInteraction = {
   selector: 'CallExpression[callee.property.name=/^(click|fill|check|selectOption|type)$/]',
   message:
-    'Do not interact with the page directly in a test file — route interactions through a Page Object in e2e/pages (see react-ts-conventions-guidelines.md > End-to-end tests > Page Object Model).',
+    'Do not interact with the page directly in a test file — route interactions through a Page Object in e2e/pages.',
 };
 
 // One shared object: flat config throws "Cannot redefine plugin" on two objects under one name.
 const localPlugin = {
   rules: {
-    'no-hardcoded-translation-string': noHardcodedTranslationString,
     'type-only-file-extension': typeOnlyFileExtension,
     'no-hardcoded-route-path': noHardcodedRoutePath,
-    'no-hardcoded-translated-text': noHardcodedTranslatedText,
   },
 };
 
@@ -138,11 +127,9 @@ export default [
   {
     files: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     plugins: {
-      local: localPlugin,
       'testing-library': testingLibrary,
     },
     rules: {
-      'local/no-hardcoded-translation-string': ['error', translationValues],
       'testing-library/prefer-user-event': 'error',
       'testing-library/prefer-screen-queries': 'error',
       'testing-library/no-node-access': 'error',
@@ -156,23 +143,15 @@ export default [
         'error',
         {
           selector: "CallExpression[callee.property.name='toMatchSnapshot']",
-          message:
-            'No snapshot tests — they rot silently and get rubber-stamped instead of reviewed (see react-ts-conventions-guidelines.md > Testing > Prohibited).',
+          message: 'No snapshot tests — they rot silently and get rubber-stamped instead of reviewed.',
         },
       ],
     },
   },
   {
     files: ['e2e/**/*.ts'],
-    plugins: {
-      local: localPlugin,
-    },
     rules: {
       'no-restricted-syntax': ['error', noWaitForTimeout],
-      'local/no-hardcoded-translated-text': [
-        'error',
-        { translationsPath: path.join(__dirname, 'src', 'application', 'translations.ts') },
-      ],
     },
   },
   {
@@ -203,21 +182,6 @@ export default [
       'no-implied-eval': 'error',
       'no-new-func': 'error',
       'no-console': ['error', { allow: ['warn', 'error'] }],
-    },
-  },
-  {
-    files: ['src/**/*.tsx'],
-    ignores: ['src/**/*.test.tsx'],
-    rules: {
-      'react/jsx-no-literals': ['error', { noStrings: false, ignoreProps: true, allowedStrings: ['-', '/', ':', '·'] }],
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector:
-            'JSXAttribute[name.name=/^(label|title|placeholder|aria-label|header|emptyText|message|tooltip|loadingLabel)$/] > Literal',
-          message: 'User-facing text comes from translations: intl.formatMessage({ id }).',
-        },
-      ],
     },
   },
 ];

@@ -1,6 +1,5 @@
 import { ActionFunctionArgs } from 'react-router';
 import { ValidationError } from 'yup';
-import { clientErrorResponse } from '@api/clientError';
 import itemService from '@services/itemService/itemService';
 import { CreateItem, CreateItemSchema } from '@services/itemService/itemService.type';
 import { parseFormData } from '@utils/formDataUtils';
@@ -17,7 +16,7 @@ export const createItemAction = async ({ request }: ActionFunctionArgs): Promise
 
     return await itemService.addItem(validItem);
   } catch (error) {
-    if (error instanceof ValidationError) return clientErrorResponse(error.message);
+    if (error instanceof ValidationError) return { success: false };
 
     throw error;
   }

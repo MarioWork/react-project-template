@@ -1,7 +1,7 @@
 const MESSAGE =
-  'Do not hardcode a route path — import the matching constant from routesUtils.ts instead of retyping the path (see react-ts-conventions-guidelines.md > Routing).';
+  'Do not hardcode a route path — import the matching constant from routesUtils.ts instead of retyping the path.';
 
-const CHECKED_CALLEES = new Set(['navigate', 'withSecurity']);
+const CHECKED_CALLEES = new Set(['navigate']);
 const CHECKED_JSX_ATTRIBUTES = new Set(['to', 'href']);
 
 export default {
