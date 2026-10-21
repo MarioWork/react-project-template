@@ -1,6 +1,15 @@
-import { act, configure, render, renderHook, RenderOptions, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  configure,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+  type RenderOptions,
+} from '@testing-library/react';
 import userEventBase from '@testing-library/user-event';
-import { createMemoryRouter, RouteObject, RouterProvider } from 'react-router';
+import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
 
 const ASYNC_QUERY_TIMEOUT_MS = 5000;
 

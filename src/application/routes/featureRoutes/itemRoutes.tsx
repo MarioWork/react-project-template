@@ -1,4 +1,4 @@
-import { RouteObject } from 'react-router';
+import type { RouteObject } from 'react-router';
 import { ITEM_ROUTES_PATHS } from '../routesUtils';
 
 export const itemRoutes: RouteObject[] = [

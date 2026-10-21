@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { server, TEST_BASE_API_URL } from '@mocks/server';
 import { SortingDirectionUtil } from '@app-types/utility';
 import itemService, { ItemApiSearchFields, ItemApiSortingFields } from './itemService';

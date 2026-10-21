@@ -4,28 +4,29 @@ A bare-bones React + TypeScript starter. It ships the tooling and one small exam
 
 ## Stack
 
-| Area     | Tool                                         |
-| -------- | -------------------------------------------- |
-| UI       | React 19, Tailwind CSS 4                     |
-| Build    | Vite 8                                       |
-| Routing  | React Router 7 (loaders and actions)         |
-| Data     | axios                                        |
-| Forms    | react-hook-form + yup                        |
-| Mocks    | MSW                                          |
-| Tests    | Vitest + Testing Library, Playwright for E2E |
-| Lint     | ESLint 9 + custom rules, Prettier            |
-| Packages | Yarn 1                                       |
+| Area     | Tool                                                 |
+| -------- | ---------------------------------------------------- |
+| UI       | React 19 with the React Compiler, Tailwind CSS 4     |
+| Build    | Vite 8                                               |
+| Routing  | React Router 8, data mode (loaders and actions)      |
+| Data     | axios                                                |
+| Forms    | react-hook-form + yup                                |
+| Mocks    | MSW 3 (`msw/vite` plugin, `@msw/playwright` for E2E) |
+| Tests    | Vitest 5 + Testing Library, Playwright for E2E       |
+| Lint     | ESLint (flat, type-aware) + custom rules, Prettier   |
+| Packages | Yarn 4, release committed in `.yarn/releases`        |
 
 ## Getting started
 
 ```bash
+corepack enable   # once per machine; Node 24 ships Corepack, it reads packageManager and runs the committed Yarn
 yarn install
 yarn dev
 ```
 
 The app opens on `http://localhost:5173/home`. In dev the API is mocked, so no backend is needed.
 
-Node version: see `.node-version`.
+Node version: see `.node-version` (fnm reads it).
 
 ## Scripts
 
@@ -66,7 +67,7 @@ src/
   pages/                  one folder per page
   types/
     models/               API models (`*ApiModel`)
-    utility/              shared types (`*Util`)
+    utility/              shared types and value sets (`*Util`)
 e2e/                      Playwright config, fixtures, page objects, tests
 eslint-rules/             local ESLint rules
 ```
@@ -97,9 +98,12 @@ A yup rule used by both the form and the service lives once in `common/utils/` (
 
 To start clean, delete the `items` example: its page, service, model, mocks, `itemUtils.ts` and route.
 
-## Lint rules worth knowing
+## Conventions enforced by the compiler and the linter
 
+- `tsconfig.app.json` carries Vite's template flags: `erasableSyntaxOnly` (no `enum`, use `as const` value sets), `verbatimModuleSyntax` (`import type` for types), `noUncheckedSideEffectImports`.
+- The React Compiler memoizes components; manual `useMemo` / `useCallback` are escape hatches and the `react-hooks` compiler rules lint them.
 - Route paths come from `routesUtils.ts`. A literal path in `navigate()`, `to` or `href` is an error.
 - A file in `src/types/` that only exports types must end in `.type.ts`.
+- Tailwind classes are checked and ordered by `eslint-plugin-better-tailwindcss`; Prettier sorts them the same way.
 - E2E tests interact through page objects in `e2e/pages/`, never directly, and never use `waitForTimeout`.
 - No snapshot tests.

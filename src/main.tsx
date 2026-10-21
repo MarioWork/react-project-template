@@ -1,29 +1,24 @@
 import axios from 'axios';
 import ReactDOM from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import routes from './application/routes';
 import './index.css';
 
 const env = import.meta.env;
 const projectPath = env.VITE_PROJECT_PATH || '/';
 
-async function startMockWorker() {
-  const { getWorker } = await import('./mocks/browser.ts');
-
-  await getWorker(env.VITE_BASE_API_URL).start({
-    serviceWorker: { url: `${projectPath}mockServiceWorker.js` },
-  });
-}
-
 async function setUpApp() {
   axios.defaults.baseURL = env.VITE_BASE_API_URL;
 
   const useMocks = env.VITE_USE_MOCKS === 'true';
-  // Under Playwright the test brings its own mock worker, and two mock layers would race on one request.
+  // Under Playwright the test brings its own mock network, and two mock layers would race on one request.
   const isPlaywright = env.VITE_PLAYWRIGHT === 'true';
 
   if (useMocks && !isPlaywright) {
-    await startMockWorker();
+    const { startMockNetwork } = await import('./mocks/browser.ts');
+
+    await startMockNetwork(env.VITE_BASE_API_URL);
   }
 }
 
@@ -32,4 +27,6 @@ const getRouter = () => createBrowserRouter(routes, { basename: projectPath });
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
-setUpApp().then(() => root.render(<RouterProvider router={getRouter()} />));
+await setUpApp();
+
+root.render(<RouterProvider router={getRouter()} />);

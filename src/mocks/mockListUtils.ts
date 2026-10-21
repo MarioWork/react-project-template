@@ -1,4 +1,4 @@
-import { ApiUrlParamsUtil, ResponseWithPaginationUtil, SortingDirectionUtil } from '@app-types/utility';
+import { ApiUrlParamsUtil, SortingDirectionUtil, type ResponseWithPaginationUtil } from '@app-types/utility';
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_PAGE_SIZE = 10;

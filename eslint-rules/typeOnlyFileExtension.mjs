@@ -1,5 +1,7 @@
 // A type folder's barrel is exempt: the conventions require it to be `index.ts`.
-const TYPE_ONLY_DECLARATIONS = new Set(['TSTypeAliasDeclaration', 'TSInterfaceDeclaration', 'TSEnumDeclaration']);
+// `enum` is not listed: erasableSyntaxOnly bans it, and the `as const` value sets that replace it are runtime
+// exports, which the conventions allow inside a `.type.ts` (react-ts-types).
+const TYPE_ONLY_DECLARATIONS = new Set(['TSTypeAliasDeclaration', 'TSInterfaceDeclaration']);
 
 function isTypeOnlyExport(node) {
   if (node.type === 'ExportNamedDeclaration') {
@@ -35,7 +37,7 @@ export default {
 
         context.report({
           node,
-          message: 'This file only exports types/interfaces/enums — rename it to end in `.type.ts`.',
+          message: 'This file only exports types/interfaces — rename it to end in `.type.ts`.',
         });
       },
     };

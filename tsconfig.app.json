@@ -17,11 +17,15 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
+    /* Linting — the Vite template's set. erasableSyntaxOnly bans enum/namespace/parameter properties,
+       verbatimModuleSyntax requires `import type`, noUncheckedSideEffectImports checks bare imports resolve. */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedSideEffectImports": true,
 
     "types": ["vitest/globals"],
 

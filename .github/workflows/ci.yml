@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,9 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-          cache: yarn
 
-      - run: yarn install --frozen-lockfile
+      # The Yarn release is committed in .yarn/releases; Corepack only reads packageManager and hands over to it.
+      - run: corepack enable
+
+      - run: yarn install --immutable
 
       - run: yarn lint
 

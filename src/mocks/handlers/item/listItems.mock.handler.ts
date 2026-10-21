@@ -1,4 +1,5 @@
-import { delay, http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
+import { delay } from 'msw/utils/delay';
 import { ItemApiSearchFields, ItemApiSortingFields } from '@services/itemService/itemService';
 import type { ItemApiModel } from '@app-types/models';
 import type { ResponseWithPaginationUtil } from '@app-types/utility';

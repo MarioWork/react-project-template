@@ -9,7 +9,10 @@ function Home() {
       </header>
       <main className="flex flex-col gap-4 p-6">
         <h1 className="text-2xl font-bold">Hello world</h1>
-        <Link to={ITEM_ROUTES_PATHS.BASE} className="text-blue-700 underline">
+        <Link
+          to={ITEM_ROUTES_PATHS.BASE}
+          className="self-start text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
           See the items example
         </Link>
       </main>

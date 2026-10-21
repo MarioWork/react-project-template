@@ -1,4 +1,5 @@
-import { delay, http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
+import { delay } from 'msw/utils/delay';
 import type { ItemApiModel } from '@app-types/models';
 import type { CreateItem } from '@services/itemService/itemService.type';
 import { MOCK_DELAY } from '@mocks/handlers';

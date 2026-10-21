@@ -1,7 +1,7 @@
-import { ActionFunctionArgs } from 'react-router';
+import type { ActionFunctionArgs } from 'react-router';
 import { ValidationError } from 'yup';
 import itemService from '@services/itemService/itemService';
-import { CreateItem, CreateItemSchema } from '@services/itemService/itemService.type';
+import { CreateItemSchema, type CreateItem } from '@services/itemService/itemService.type';
 import { parseFormData } from '@utils/formDataUtils';
 import type { ItemApiModel } from '@app-types/models';
 import type { JSONResponseUtil } from '@app-types/utility';

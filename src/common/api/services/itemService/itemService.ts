@@ -1,15 +1,15 @@
 import axios from 'axios';
 import { axiosActions } from '@api/axiosActions';
-import { ItemApiModel } from '@app-types/models';
+import type { ItemApiModel } from '@app-types/models';
 import {
   ApiUrlParamsUtil,
   HttpVerbsUtil,
-  JSONResponseUtil,
-  PaginationUtil,
-  ResponseWithPaginationUtil,
   SortingDirectionUtil,
+  type JSONResponseUtil,
+  type PaginationUtil,
+  type ResponseWithPaginationUtil,
 } from '@app-types/utility';
-import { CreateItem } from './itemService.type';
+import type { CreateItem } from './itemService.type';
 
 const BASE_ITEMS_URL = '/items';
 
@@ -36,14 +36,17 @@ export default {
     axiosActions<ItemApiModel>({ url: BASE_ITEMS_URL, method: HttpVerbsUtil.POST, data: fields }),
 };
 
-export enum ItemApiSortingFields {
-  NAME = 'NAME',
-  CREATION_DATE = 'CREATION_DATE',
-}
+// Value sets, not TypeScript enums: erasableSyntaxOnly bans `enum`, and call sites read the same.
+export const ItemApiSortingFields = {
+  NAME: 'NAME',
+  CREATION_DATE: 'CREATION_DATE',
+} as const;
+export type ItemApiSortingFields = (typeof ItemApiSortingFields)[keyof typeof ItemApiSortingFields];
 
-export enum ItemApiSearchFields {
-  NAME = 'name',
-}
+export const ItemApiSearchFields = {
+  NAME: 'name',
+} as const;
+export type ItemApiSearchFields = (typeof ItemApiSearchFields)[keyof typeof ItemApiSearchFields];
 
 type SearchFields = { [key in ItemApiSearchFields]?: string };
 

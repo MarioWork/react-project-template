@@ -13,6 +13,8 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
 
     /* The specs pull in src (mocks, types), so this project resolves the app's aliases too. */
     "paths": {

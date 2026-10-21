@@ -4,7 +4,7 @@ import AddItemForm from './components/AddItemForm';
 import { loader } from './itemListLoader';
 
 function ItemList() {
-  const { itemsResponse } = useLoaderData() as LoaderDataUtil<typeof loader>;
+  const { itemsResponse } = useLoaderData<LoaderDataUtil<typeof loader>>();
 
   const hasItems = itemsResponse.data.length > 0;
 

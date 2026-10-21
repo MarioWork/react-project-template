@@ -1,8 +1,10 @@
-import react from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
+import tailwindcss from '@tailwindcss/vite';
+import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import { msw } from 'msw/vite';
 import fs, { globSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
-import path from 'path';
-import tailwindcss from '@tailwindcss/vite';
+import path from 'node:path';
 import { loadEnv } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 
@@ -38,15 +40,22 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: projectPath,
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      // React Compiler: components and hooks are memoized at build time, so no manual useMemo/useCallback.
+      babel({ presets: [reactCompilerPreset()] }),
+      tailwindcss(),
+      // Serves the MSW worker script in dev and provides `virtual:msw` (see src/mocks/browser.ts).
+      msw(),
+    ],
     test: {
       globals: true,
       exclude: baseExclude,
       setupFiles: ['./src/setupTests.ts'],
       // `.test.ts` runs on `node`. One that needs a DOM carries a `// @vitest-environment jsdom` docblock.
+      // Inline projects inherit the root config (Vitest 5), so plugins and setup are declared once above.
       projects: [
         {
-          extends: true,
           test: {
             name: 'node',
             environment: 'node',
@@ -55,7 +64,6 @@ export default defineConfig(({ mode }) => {
           },
         },
         {
-          extends: true,
           test: {
             name: 'dom',
             environment: 'jsdom',
@@ -64,7 +72,6 @@ export default defineConfig(({ mode }) => {
           },
         },
         {
-          extends: true,
           test: { name: 'mocked', environment: 'jsdom', include: mockingTests },
         },
       ],

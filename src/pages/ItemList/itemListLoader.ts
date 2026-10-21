@@ -1,4 +1,4 @@
-import { LoaderFunctionArgs } from 'react-router';
+import type { LoaderFunctionArgs } from 'react-router';
 import itemService, { DEFAULT_ITEM_SORT_DIRECTION, DEFAULT_ITEM_SORT_FIELD } from '@services/itemService/itemService';
 import { ApiUrlParamsUtil, DEFAULT_FIRST_PAGE, PAGE_SIZE } from '@app-types/utility';
 
