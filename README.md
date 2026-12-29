@@ -109,3 +109,7 @@ To start clean, delete the `items` example: its page, service, model, mocks, `it
 - Tailwind classes are checked and ordered by `eslint-plugin-better-tailwindcss`; Prettier sorts them the same way.
 - E2E tests interact through page objects in `e2e/pages/`, never directly, and never use `waitForTimeout`.
 - No snapshot tests.
+
+## License
+
+[MIT](LICENSE)
