@@ -2,6 +2,8 @@
 
 A bare-bones React + TypeScript starter. It ships the tooling and one small example of the data flow, and nothing else.
 
+[See the example page live](https://mariowork.github.io/react-project-template/) (mock data).
+
 ## Stack
 
 | Area     | Tool                                                 |
