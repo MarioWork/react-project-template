@@ -135,9 +135,22 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/*.test.tsx', '**/hooks/**', '**/Hooks/**'],
+    ignores: ['**/*.test.tsx', '**/hooks/**', '**/Hooks/**', 'src/common/components/ui/**'],
     rules: {
       'max-lines': ['warn', { max: 120, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    // Vendored shadcn source: several named exports per file, cva variant objects beside their component. Its
+    // primitives take label and anchor content from props, which the static a11y rules cannot see.
+    files: ['src/common/components/ui/**'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      'jsx-a11y-x/label-has-associated-control': 'off',
+      'jsx-a11y-x/anchor-has-content': 'off',
+      'jsx-a11y-x/click-events-have-key-events': 'off',
+      'jsx-a11y-x/no-noninteractive-element-interactions': 'off',
+      'better-tailwindcss/enforce-canonical-classes': 'off',
     },
   },
   {

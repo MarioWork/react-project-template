@@ -6,17 +6,17 @@ A bare-bones React + TypeScript starter. It ships the tooling and one small exam
 
 ## Stack
 
-| Area     | Tool                                                 |
-| -------- | ---------------------------------------------------- |
-| UI       | React 19 with the React Compiler, Tailwind CSS 4     |
-| Build    | Vite 8                                               |
-| Routing  | React Router 8, data mode (loaders and actions)      |
-| Data     | axios                                                |
-| Forms    | react-hook-form + yup                                |
-| Mocks    | MSW 3 (`msw/vite` plugin, `@msw/playwright` for E2E) |
-| Tests    | Vitest 5 + Testing Library, Playwright for E2E       |
-| Lint     | ESLint (flat, type-aware) + custom rules, Prettier   |
-| Packages | Yarn 4, release committed in `.yarn/releases`        |
+| Area     | Tool                                                                                              |
+| -------- | ------------------------------------------------------------------------------------------------- |
+| UI       | React 19 with the React Compiler, Tailwind CSS 4, shadcn/ui (Base UI, `nova` style, Lucide icons) |
+| Build    | Vite 8                                                                                            |
+| Routing  | React Router 8, data mode (loaders and actions)                                                   |
+| Data     | axios                                                                                             |
+| Forms    | react-hook-form + yup                                                                             |
+| Mocks    | MSW 3 (`msw/vite` plugin, `@msw/playwright` for E2E)                                              |
+| Tests    | Vitest 5 + Testing Library, Playwright for E2E                                                    |
+| Lint     | ESLint (flat, type-aware) + custom rules, Prettier                                                |
+| Packages | Yarn 4, release committed in `.yarn/releases`                                                     |
 
 ## Getting started
 
@@ -62,7 +62,7 @@ src/
   application/routes/     route table, path constants, feature route files
   common/
     api/services/         one folder per API service
-    components/           shared components (empty)
+    components/           shared components; `ui/` is vendored shadcn/ui code
     hookUtils/            shared hooks (empty)
     utils/                shared helpers and yup rules
   mocks/                  MSW handlers and mock models
@@ -99,6 +99,19 @@ A yup rule used by both the form and the service lives once in `common/utils/` (
 5. Add the path to `routesUtils.ts` and a lazy route in `application/routes/featureRoutes/`.
 
 To start clean, delete the `items` example: its page, service, model, mocks, `itemUtils.ts` and route.
+
+## Adding a shadcn/ui component
+
+```bash
+yarn dlx shadcn@latest add <component>
+```
+
+It lands in `src/common/components/ui/`. Do not restyle it there: wrap it in a component of our own in `@components`.
+
+- Colours, radius and fonts are the CSS variables in `src/index.css`. Use their names (`bg-primary`, `text-muted-foreground`), never raw colours.
+- Do not run `shadcn init` again. It rewrites the aliases in `components.json` to the wrong folder.
+- A link that looks like a button is a `Link` with `buttonVariants(...)`, so it stays a real link.
+- `tsconfig.json` repeats the aliases of `tsconfig.app.json` because the shadcn CLI reads only the root file. Keep them in sync.
 
 ## Conventions enforced by the compiler and the linter
 

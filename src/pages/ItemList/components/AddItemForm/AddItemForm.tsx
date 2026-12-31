@@ -2,13 +2,15 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useFetcher } from 'react-router';
+import { Alert, AlertDescription } from '@components/ui/alert';
+import { Button } from '@components/ui/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@components/ui/field';
+import { Input } from '@components/ui/input';
 import { createFormData } from '@utils/formDataUtils';
 import { HttpVerbsUtil, type JSONResponseUtil } from '@app-types/utility';
 import { getInitialValues, itemFormSchema, toPayload, type ItemFormValues } from './itemFormUtils';
 
 const NAME_ERROR_ID = 'item-name-error';
-
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700';
 
 function AddItemForm() {
   // react-hook-form drives uncontrolled inputs through the `ref` callback `register()` returns on every render.
@@ -32,36 +34,32 @@ function AddItemForm() {
   );
 
   const nameError = formState.errors.name?.message;
+  const hasNameError = nameError !== undefined;
   const hasRequestFailed = fetcher.data?.success === false;
   const isSubmitting = fetcher.state === 'submitting';
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-2">
-      <label htmlFor="item-name">Name</label>
-      <input
-        id="item-name"
-        className={`rounded-sm border border-gray-300 px-2 py-1 ${FOCUS_RING}`}
-        aria-invalid={nameError !== undefined}
-        aria-describedby={nameError ? NAME_ERROR_ID : undefined}
-        {...register('name')}
-      />
-      {nameError && (
-        <p id={NAME_ERROR_ID} className="text-red-700">
-          {nameError}
-        </p>
-      )}
-      {hasRequestFailed && (
-        <p role="alert" className="text-red-700">
-          Something went wrong. Please try again.
-        </p>
-      )}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={`self-start rounded-sm bg-blue-700 px-3 py-1 text-white ${FOCUS_RING}`}
-      >
-        Add item
-      </button>
+    <form onSubmit={(event) => void onSubmit(event)} noValidate>
+      <FieldGroup>
+        <Field data-invalid={hasNameError}>
+          <FieldLabel htmlFor="item-name">Name</FieldLabel>
+          <Input
+            id="item-name"
+            aria-invalid={hasNameError}
+            aria-describedby={hasNameError ? NAME_ERROR_ID : undefined}
+            {...register('name')}
+          />
+          {hasNameError && <FieldError id={NAME_ERROR_ID}>{nameError}</FieldError>}
+        </Field>
+        {hasRequestFailed && (
+          <Alert variant="destructive">
+            <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+          </Alert>
+        )}
+        <Button type="submit" disabled={isSubmitting} className="self-start">
+          Add item
+        </Button>
+      </FieldGroup>
     </form>
   );
 }
