@@ -1,4 +1,5 @@
 import { useLoaderData } from 'react-router';
+import { Empty, EmptyHeader, EmptyTitle } from '@components/ui/empty';
 import type { LoaderDataUtil } from '@app-types/utility';
 import AddItemForm from './components/AddItemForm';
 import { loader } from './itemListLoader';
@@ -19,7 +20,11 @@ function ItemList() {
           ))}
         </ul>
       ) : (
-        <p>No items yet</p>
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle>No items yet</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
       )}
     </main>
   );

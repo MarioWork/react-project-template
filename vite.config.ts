@@ -85,9 +85,10 @@ export default defineConfig(({ mode }) => {
         reporter: ['text', 'html', 'lcov'],
         reportsDirectory: './coverage',
         include: ['src/**/*.{ts,tsx}'],
-        // Files with nothing to cover: declarations, barrels, mocks, the test harness and the entry point.
+        // Files with nothing to cover: vendored shadcn source, declarations, barrels, mocks, the test harness and the entry point.
         exclude: [
           'src/**/*.test.{ts,tsx}',
+          'src/common/components/ui/**',
           'src/**/*.type.ts',
           'src/**/*.d.ts',
           'src/**/index.ts',
