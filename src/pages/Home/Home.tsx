@@ -11,7 +11,10 @@ function Home() {
       </header>
       <main className="flex flex-col gap-4 p-6">
         <h1 className="text-2xl font-bold">Hello world</h1>
-        <Link to={ITEM_ROUTES_PATHS.BASE} className={cn(buttonVariants({ variant: 'link' }), 'self-start px-0 underline')}>
+        <Link
+          to={ITEM_ROUTES_PATHS.BASE}
+          className={cn(buttonVariants({ variant: 'link' }), 'self-start px-0 underline')}
+        >
           See the items example
         </Link>
       </main>
